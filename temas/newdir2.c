@@ -1,6 +1,8 @@
 /*
- * newdir.c - Create a directory
+ * newdir2.c - Create a directory
+ * Author: Grover Cussi
  */
+
 #include <unistd.h>
 #include <fcntl.h>
 #include <stdlib.h>
@@ -8,13 +10,11 @@
 
 int main(int argc, char *argv[])
 {
+    if (mkdir(argv[1], 0755)) {
+        perror("mkdir");
+        syslog(LOG_ERR, "%s\n", "Error al crear directorio");
+        exit(EXIT_FAILURE);
+    }
 
-     if(mkdir(argv[1], 0755)) {
-	  perror("mkdir");
-	  syslog(LOG_ERR, "%s\n", "Error al crear directorio");
-
-	  exit(EXIT_FAILURE);
-     }
-     
-     exit(EXIT_SUCCESS);
+    exit(EXIT_SUCCESS);
 }
