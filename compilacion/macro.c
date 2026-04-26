@@ -1,12 +1,12 @@
 /*
-* macro: Macro con valor
-*
-*/
+ * macro.c - Macro con valor
+ * Author: Grover Cussi
+ */
 
 #include <stdio.h>
 
-int main (void)
+int main(void)
 {
-    printf ("Valor de NUM es %d\n", NUM);
+    printf("Valor de NUM es %d\n", NUM);
     return 0;
 }

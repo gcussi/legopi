@@ -1,37 +1,35 @@
 /*
-* setuid: 
-* 
-*/
-#include<stdio.h>
-#include<stdlib.h>
-#include<errno.h>
+ * setuid.c - Ejemplo uso de setuid
+ * Author: Grover Cussi
+ */
 
-int main(){
+#include <stdio.h>
+#include <stdlib.h>
+#include <errno.h>
 
-//Declaring variables
-int Uid, Gid, iUid, iGid;
+int main()
+{
+    int Uid, Gid, iUid, iGid;
 
-printf("Content-type: text/html\n\n");
+    printf("Content-type: text/html\n\n");
 
-//Usar setuid
+    Uid = getuid();
+    Gid = getgid();
 
-Uid = getuid();
-Gid = getgid();
+    printf("<br>UID: %d\n", Uid);
+    printf("<br>GID: %d\n", Gid);
 
-printf("<br>UID: %d\n", Uid);
-printf("<br>GID: %d\n", Gid);
+    /* Cambiar uid and gid */
+    if ((setuid(0)) < 0) printf("<br>setuid: operation not permitted");
+    if ((setgid(0)) < 0) printf("<br>setgid: operation not permitted");
+    iUid = getuid();
+    iGid = getgid();
 
-// Cambiar uid and gid
-if((setuid(0)) < 0) printf("<br>setuid: operation not permitted");
-if((setgid(0)) < 0) printf("<br>setgid: operation not permitted");
-iUid = getuid();
-iGid = getgid();
+    printf("<br>Nuevo UID: %d\n", iUid);
+    printf("<br>Nuevo GID: %d\n", iGid);
 
-printf("<br>Nuevo UID: %d\n", iUid);
-printf("<br>Nuevo GID: %d\n", iGid);
+    system("fdisk -l 1>salida.txt 2>error.txt");
+    printf("<br><br>...Fdisk!!!\n");
 
-system("fdisk -l 1>salida.txt 2>error.txt");
-printf("<br><br>...Fdisk!!!\n");
-
+    return 0;
 }
-
