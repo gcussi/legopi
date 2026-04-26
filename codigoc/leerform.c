@@ -1,32 +1,35 @@
+/*
+ * leerform.c - Leer datos de formulario
+ * Author: Grover Cussi
+ */
+
 #include <stdio.h>
 #include <stdlib.h>
 #define MAXLEN 1024
 
-// Separar: separa datos del formulario
-
+/* Separar: separa datos del formulario */
 void separar(char *cadena, char *linea, char separador)
 {
     int x, y;
-    
+
     x = 0; y = 0;
-    
+
     while ((linea[x]) && (linea[x] != separador))
     {
-	cadena[x] = linea[x];
-	x = x + 1;
+        cadena[x] = linea[x];
+        x = x + 1;
     }
     cadena[x] = '\0';
     if (linea[x]) ++x;
-    
+
     y = 0;
-    
+
     while (linea[y] = linea[x])
     {
-	linea[y] = linea[x];
-	y++;
-	x++;
+        linea[y] = linea[x];
+        y++;
+        x++;
     }
-
 }
 
 int main(void)
@@ -41,36 +44,33 @@ int main(void)
     char clave[80];
     char shell[80];
 
-    printf ("Content-type:text/html\n\n");
+    printf("Content-type:text/html\n\n");
     printf("<html><TITLE>Response</TITLE>\n");
     printf("<body>\n");
     lenstr = getenv("CONTENT_LENGTH");
-    //lenstr = (char *)getenv("CONTENT_LENGTH");
-    if (lenstr!= NULL)
+    if (lenstr != NULL)
     {
-	contentLength = atoi(lenstr);   
+        contentLength = atoi(lenstr);
     }
     else contentLength = 0;
 
-    printf("Content Length: %d", contentLength,"<br>");
-    //if (contentLength > sizeof(inputBuffer)-1)
-    //	contentLength = sizeof(inputBuffer)-1;
+    printf("Content Length: %d", contentLength, "<br>");
 
     i = 0;
 
-    while (i < contentLength){
-
-	x = fgetc(stdin);
-	if (x==EOF) break;
-	inputBuffer[i] = x;
-	i++;
+    while (i < contentLength)
+    {
+        x = fgetc(stdin);
+        if (x == EOF) break;
+        inputBuffer[i] = x;
+        i++;
     }
 
     inputBuffer[i] = '\0';
     contentLength = i;
 
     printf("<br>Datos Formulario: %s\n", inputBuffer);
-    printf("<br>Tamanio: %d\n",contentLength);
+    printf("<br>Tamanio: %d\n", contentLength);
 
     separar(mensaje, inputBuffer, '=');
     separar(mensaje, inputBuffer, '&');
@@ -81,12 +81,10 @@ int main(void)
     separar(shell, inputBuffer, '=');
     separar(shell, inputBuffer, '&');
 
-
-    printf("\n<p> Mensaje: %s",mensaje);
-    printf("\n<p> Usuario: %s",usuario);
-    printf("\n<p> Clave: %s",clave);
-    printf("\n<p> Shell: %s",shell);
+    printf("\n<p> Mensaje: %s", mensaje);
+    printf("\n<p> Usuario: %s", usuario);
+    printf("\n<p> Clave: %s", clave);
+    printf("\n<p> Shell: %s", shell);
     printf("\n</body></html>");
     return 0;
 }
-

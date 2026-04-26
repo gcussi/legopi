@@ -1,15 +1,15 @@
 /*
-* macro1: Ejemplo Macros
-* 
-*/
+ * macro1.c - Ejemplo Macros
+ * Author: Grover Cussi
+ */
 
 #include <stdio.h>
 
-int main (void)
+int main(void)
 {
     #ifndef TEST
-	printf("Prueba Macro\n");
+    printf("Prueba Macro\n");
     #endif
-    printf ("Prueba\n");
+    printf("Prueba\n");
     return 0;
 }

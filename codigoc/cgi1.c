@@ -1,21 +1,21 @@
-//////////
-// Ejemplo CGI 
-//
-// Compilar
-//    gcc cgi.c -o ejemplo
-// Abrir navegador y ejecutar cgi
-// http://localhost/cgi-bin/ejemplo
-//////////
+/*
+ * cgi1.c - Ejemplo CGI
+ * Author: Grover Cussi
+ *
+ * Compilar
+ *    gcc cgi.c -o ejemplo
+ * Abrir navegador y ejecutar cgi
+ *    http://localhost/cgi-bin/ejemplo
+ */
 
-#include<stdio.h>
-#include<stdlib.h>
-#include<errno.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <errno.h>
 
-int main(){
+int main()
+{
+    printf("Content-type: text/html\n\n");
+    printf("hola mundo!!!\n");
 
-	printf("Content-type: text/html\n\n");
-	printf("hola mundo!!!\n");
-
+    return 0;
 }
-
-
